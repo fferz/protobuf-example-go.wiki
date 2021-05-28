@@ -42,3 +42,14 @@ In case the variables are not initialized, they will take these default values:
  * Repeated: empty list
 
 Protocol Buffers does not use 'required fields'.
+
+### Options
+
+Options allows to alter the behavior of the protoc compiler when generating code for specific languages.
+
+### Naming Conventions
+
+   * Message Names => CamelCase
+   * Fiels         => underscore_separated_names
+   * Enums         => CamelCase
+   * Enums fields  => CAPITAL_WITH_UNDERSCODE
