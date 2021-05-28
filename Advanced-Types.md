@@ -17,3 +17,42 @@ Size efficiency
  * uint32, uint64, int32, int64, sint32, sint64 are variable encoding meaning that if they can use less space, they will (for small values)
  * fixed32 always use 4 bytes
  * fixed64 always use 8 bytes
+
+### OneOf type
+
+```
+message MyMessage {
+     int32 id = 1;
+     oneof example_oneof {
+       string my_string = 2;
+       bool my_bool = 3;
+     }
+   }
+```
+
+  * only one field can have a value
+  * These fields cannot be repeated
+  * Evolving this type is complicated
+  * On read, all fields will be null except the last one that was set at write.
+
+### Maps type
+
+```map<String, Result> results = 2; ```
+
+  * can be used to scalars (no float/double
+  * Cannot be repeated
+  * There is no ordering
+
+### Timestamp type
+
+```google.protobuf.Timestamp my_field = 1; ```
+
+  * is a Well Known Type
+  * fields are seconds and nanoseconds
+
+### Duration
+
+```google.protobuf.Duration validaty = 1; ```
+
+  * is Well Known Type
+  * Represents span between two timestamps
